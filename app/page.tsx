@@ -1,51 +1,33 @@
-"use client";
-
-import { useState, useEffect } from "react";
-import Sidebar from "@/components/SideBar"; 
+import Sidebar from "@/components/SideBar";
 import TopBar from "@/components/TopBar";
 import SecondaryBar from "@/components/FilterBar";
+import styles from "./workspace.module.css";
 
 export default function Home() {
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(max-width: 1000px)");
-
-    // Set initial state based on viewport width
-    setSidebarOpen(!mediaQuery.matches);
-
-    // Listen for changes in the viewport
-    const handler = (e) => {
-      setSidebarOpen(!e.matches);
-    };
-
-    mediaQuery.addEventListener("change", handler);
-    return () => mediaQuery.removeEventListener("change", handler);
-  }, []);
-
   return (
-    <div className="flex md:bg-[var(--background-quaternary)] p-0 md:p-2 h-screen w-screen relative">
-      <Sidebar sidebarOpen={sidebarOpen} />
+    <div className={`${styles.workspace} flex h-dvh w-full md:bg-[var(--background-quaternary)] md:p-2`}>
+      <aside id="sidebar" aria-label="Workspace sidebar" className={styles.sidebar}>
+        <Sidebar />
+      </aside>
 
-      {/* Main content */}
-      <div className="flex flex-col w-full h-full bg-[var(--background-secondary)] border-0 md:border md:border-[var(--border-secondary)] md:border-[0.5px] md:rounded-sm">
-        <TopBar onToggleSidebar={() => setSidebarOpen(!sidebarOpen)} />
-        <SecondaryBar />
-        <div className="flex flex-col w-full h-full p-2">
-          <div className="flex flex-col w-[340px] h-full bg-[var(--background-tertiary)] rounded-sm px-[8px] gap-[12px] py-[16px]">
-            <div className="flex justify-between">
-              <div className="flex flex-col gap-[4px]">
-                <p className="text-[12px] text-[var(--text-secondary)]">
-                  Issues
-                </p>
+      <main className={`${styles.main} flex min-w-0 flex-1 flex-col bg-[var(--background-secondary)] border-0 md:border-[var(--border-secondary)] md:border-[0.5px] md:rounded-sm`}>
+        <TopBar sidebarToggleClassName={styles.toggle} />
+        <div className={`${styles.content} flex min-h-0 flex-1 flex-col`}>
+          <SecondaryBar />
+          <div className="flex min-h-0 flex-1 flex-col p-2">
+            <div className="flex h-full w-full max-w-[340px] flex-col bg-[var(--background-tertiary)] rounded-sm px-[8px] gap-[12px] py-[16px]">
+              <div className="flex justify-between">
+                <div className="flex flex-col gap-[4px]">
+                  <p className="text-[12px] text-[var(--text-secondary)]">
+                    Issues
+                  </p>
+                </div>
               </div>
+              <div className="flex w-full flex-1 bg-white" />
             </div>
-            <div className="flex w-full h-full bg-white">
-
-            </div>
-            </div>
+          </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

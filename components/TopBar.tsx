@@ -1,17 +1,24 @@
-// components/TopBar.jsx
-"use client";
-
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Columns2, Copy, Layers, Bell } from "lucide-react";
+import SidebarToggle from "@/components/SidebarToggle";
 
-export default function TopBar({ onToggleSidebar }) {
+export default function TopBar({
+  sidebarToggleClassName,
+}: {
+  sidebarToggleClassName: string;
+}) {
   return (
-    <div className="flex border-b border-[var(--border-secondary)] border-[0.5px] px-[16px] py-[7px] justify-between">
+    <div className="flex flex-wrap justify-between gap-2 border-b border-[var(--border-secondary)] border-[0.5px] px-[16px] py-[7px]">
       <div className="flex gap-[8px]">
-        {/* Sidebar toggle button */}
-        <Button variant="ghost" size="icon" onClick={onToggleSidebar}>
+        <SidebarToggle
+          className={buttonVariants({
+            variant: "ghost",
+            size: "icon",
+            className: sidebarToggleClassName,
+          })}
+        >
           <Columns2 className="size-3.5" />
-        </Button>
+        </SidebarToggle>
         <Button variant="outline">
           <Copy className="size-3.5" />
           All issues
