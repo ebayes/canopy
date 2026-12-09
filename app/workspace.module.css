@@ -1,0 +1,36 @@
+.sidebar {
+  flex: none;
+  width: 215px;
+  overflow: hidden;
+}
+
+.workspace:has(.toggle[aria-expanded="false"]) .sidebar {
+  width: 0;
+  visibility: hidden;
+}
+
+@media (max-width: 1000px) {
+  .workspace:not(:has(.toggle[aria-expanded="true"])) .sidebar {
+    width: 0;
+    visibility: hidden;
+  }
+}
+
+@media (width < 768px) {
+  .workspace {
+    display: grid;
+    grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  }
+
+  .main {
+    display: grid;
+    grid-area: 1 / 1 / 3;
+    grid-template-rows: subgrid;
+  }
+
+  .sidebar {
+    grid-area: 2 / 1;
+    z-index: 10;
+    background: var(--background-quaternary);
+  }
+}
