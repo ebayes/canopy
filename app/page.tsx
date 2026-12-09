@@ -12,7 +12,7 @@ export default function Home() {
 
       <main className={`${styles.main} flex min-w-0 flex-1 flex-col bg-[var(--background-secondary)] border-0 md:border-[var(--border-secondary)] md:border-[0.5px] md:rounded-sm`}>
         <TopBar sidebarToggleClassName={styles.toggle} />
-        <div className="flex min-h-0 flex-1 flex-col">
+        <div className={`${styles.content} flex min-h-0 flex-1 flex-col`}>
           <SecondaryBar />
           <div className="flex min-h-0 flex-1 flex-col p-2">
             <div className="flex h-full w-full max-w-[340px] flex-col bg-[var(--background-tertiary)] rounded-sm px-[8px] gap-[12px] py-[16px]">
